@@ -6,7 +6,13 @@ import { ConsentScreen } from "@/hooks/subscription-access-ui";
 import { useSubscription } from "@/hooks/useSubscription";
 
 export const Route = createFileRoute("/lgpd")({
-  head: () => ({ meta: [{ title: "Meu consentimento LGPD — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Meu consentimento LGPD — Posto 10" },
+      { name: "description", content: "Consulta do consentimento e da privacidade dos dados no Posto 10." },
+      { property: "og:title", content: "Meu consentimento LGPD — Posto 10" },
+      { property: "og:description", content: "Consulta do consentimento e da privacidade dos dados no Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: ConsentPage,
 });
 

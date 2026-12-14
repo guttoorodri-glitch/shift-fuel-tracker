@@ -30,6 +30,8 @@ export const Route = createFileRoute("/backup")({
         property: "og:description",
         content: "Backup dos dados do posto por arquivo ou e-mail e restauração completa.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: BackupPage,

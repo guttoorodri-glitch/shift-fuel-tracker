@@ -3,7 +3,13 @@ import { LoginScreen } from "@/hooks/subscription-access-ui";
 import { useSubscription } from "@/hooks/useSubscription";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Entrar — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Entrar — Posto 10" },
+      { name: "description", content: "Acesso à conta do aplicativo Posto 10." },
+      { property: "og:title", content: "Entrar — Posto 10" },
+      { property: "og:description", content: "Acesso à conta do aplicativo Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: LoginPage,
 });
 

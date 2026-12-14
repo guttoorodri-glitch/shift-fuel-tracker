@@ -87,6 +87,10 @@ export const Route = createFileRoute("/dashboard")({
     meta: [
       { title: "DASHBOARD GERENCIAL — POSTO 10" },
       { name: "description", content: "VISÃO GERENCIAL DE VENDAS, RECEBIMENTOS E OPERAÇÃO." },
+      { property: "og:title", content: "DASHBOARD GERENCIAL — POSTO 10" },
+      { property: "og:description", content: "VISÃO GERENCIAL DE VENDAS, RECEBIMENTOS E OPERAÇÃO." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DashboardPage,

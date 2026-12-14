@@ -13,7 +13,13 @@ import {
 import { saasMonthlyEquivalent, saasPlanPrice } from "@/lib/saas-checkout";
 
 export const Route = createFileRoute("/admin-dev")({
-  head: () => ({ meta: [{ title: "Admin Desenvolvedor — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Admin Desenvolvedor — Posto 10" },
+      { name: "description", content: "Administração de contas e assinaturas do Posto 10." },
+      { property: "og:title", content: "Admin Desenvolvedor — Posto 10" },
+      { property: "og:description", content: "Administração de contas e assinaturas do Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: DeveloperAdminPage,
 });
 

@@ -4,7 +4,13 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { saasMonthlyEquivalent, saasPlanPrice } from "@/lib/saas-checkout";
 
 export const Route = createFileRoute("/pagamentos")({
-  head: () => ({ meta: [{ title: "Minha assinatura — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Minha assinatura — Posto 10" },
+      { name: "description", content: "Consulta do plano e da assinatura do Posto 10." },
+      { property: "og:title", content: "Minha assinatura — Posto 10" },
+      { property: "og:description", content: "Consulta do plano e da assinatura do Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: SubscriptionPage,
 });
 

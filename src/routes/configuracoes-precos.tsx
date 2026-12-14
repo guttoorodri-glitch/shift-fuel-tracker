@@ -6,6 +6,14 @@ import { Input } from "@/components/ui/input";
 import { actions, todayISO, useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/configuracoes-precos")({
+  head: () => ({ meta: [
+    { title: "Preços de combustíveis — Posto 10" },
+    { name: "description", content: "Cadastro dos preços vigentes dos combustíveis do Posto 10." },
+    { property: "og:title", content: "Preços de combustíveis — Posto 10" },
+    { property: "og:description", content: "Cadastro dos preços vigentes dos combustíveis do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }),
   component: PrecosPage,
 });
 

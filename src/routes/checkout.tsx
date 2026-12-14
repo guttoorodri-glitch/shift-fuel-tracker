@@ -7,7 +7,13 @@ import { createPaidDemoAccount } from "@/lib/local-auth";
 import { clearPendingCheckout, readPendingCheckout, saasPlanPrice } from "@/lib/saas-checkout";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Pagamento — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Pagamento — Posto 10" },
+      { name: "description", content: "Finalização da assinatura do aplicativo Posto 10." },
+      { property: "og:title", content: "Pagamento — Posto 10" },
+      { property: "og:description", content: "Finalização da assinatura do aplicativo Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: CheckoutPage,
 });
 

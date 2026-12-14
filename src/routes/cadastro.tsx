@@ -9,7 +9,13 @@ import type { BillingPlan, PaidOwnerSignup } from "@/lib/local-auth";
 
 export const Route = createFileRoute("/cadastro")({
   validateSearch: z.object({ plano: z.string().optional() }),
-  head: () => ({ meta: [{ title: "Cadastro — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Cadastro — Posto 10" },
+      { name: "description", content: "Cadastro de acesso ao aplicativo Posto 10." },
+      { property: "og:title", content: "Cadastro — Posto 10" },
+      { property: "og:description", content: "Cadastro de acesso ao aplicativo Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: SignupPage,
 });
 

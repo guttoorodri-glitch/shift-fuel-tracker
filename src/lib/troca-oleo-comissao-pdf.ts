@@ -65,7 +65,7 @@ export async function buildOilCommissionPdf(
       (change) => change.technicianId === technician.id || change.technician === technician.fullName,
     );
     const totalSales = technicianChanges.reduce((sum, change) => sum + (change.totalValue || 0), 0);
-    const liters = technicianChanges.reduce((sum, change) => sum + (change.itemQuantities?.oil ?? change.quantity), 0);
+    const liters = technicianChanges.reduce((sum, change) => sum + (change.itemQuantities?.["oil"] ?? change.quantity), 0);
     const count = (key: "oilFilter" | "airFilter" | "fuelFilter" | "cabinFilter") =>
       technicianChanges.reduce((sum, change) => sum + (change.itemQuantities?.[key] ?? (change[key] ? 1 : 0)), 0);
     const commissionRate = totalSales > config.technicianGoal

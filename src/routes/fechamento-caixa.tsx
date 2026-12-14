@@ -18,7 +18,15 @@ import {
   type FechamentoItem,
 } from "@/lib/store";
 
-export const Route = createFileRoute("/fechamento-caixa")({ component: FechamentoCaixaPage });
+export const Route = createFileRoute("/fechamento-caixa")({
+  head: () => ({ meta: [
+    { title: "Fechamento de caixa — Posto 10" },
+    { name: "description", content: "Registro e relatórios dos fechamentos de caixa por turno do Posto 10." },
+    { property: "og:title", content: "Fechamento de caixa — Posto 10" },
+    { property: "og:description", content: "Registro e relatórios dos fechamentos de caixa por turno do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }), component: FechamentoCaixaPage });
 
 type FuelEntry = { liters: string; unitPrice: string };
 type ProductEntry = { id: string; name: string; value: string };

@@ -76,6 +76,14 @@ function getUltimoDia(mes: number, ano: number): number {
 }
 
 export const Route = createFileRoute("/escala")({
+  head: () => ({ meta: [
+    { title: "Escala — Posto 10" },
+    { name: "description", content: "Escala mensal de turnos e dias de trabalho da equipe do Posto 10." },
+    { property: "og:title", content: "Escala — Posto 10" },
+    { property: "og:description", content: "Escala mensal de turnos e dias de trabalho da equipe do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }),
   component: EscalaPage,
 });
 

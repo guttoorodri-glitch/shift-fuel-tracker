@@ -12,6 +12,14 @@ import {
 } from "@/lib/metas";
 
 export const Route = createFileRoute("/aniversariantes")({
+  head: () => ({ meta: [
+    { title: "Aniversariantes — Posto 10" },
+    { name: "description", content: "Aniversários da equipe e mensagens de felicitações do Posto 10." },
+    { property: "og:title", content: "Aniversariantes — Posto 10" },
+    { property: "og:description", content: "Aniversários da equipe e mensagens de felicitações do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }),
   component: AniversariantesPage,
 });
 

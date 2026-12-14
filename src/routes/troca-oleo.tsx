@@ -12,7 +12,13 @@ import { buildOilQuotePdf, oilQuoteFileName } from "@/lib/troca-oleo-orcamento-p
 import { buildOilChangePdf, oilChangeFileName } from "@/lib/troca-oleo-pedido-pdf";
 
 export const Route = createFileRoute("/troca-oleo")({
-  head: () => ({ meta: [{ title: "TROCA DE ÓLEO — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "TROCA DE ÓLEO — Posto 10" },
+      { name: "description", content: "Orçamentos, trocas de óleo, clientes e relatórios de lubrificação do Posto 10." },
+      { property: "og:title", content: "TROCA DE ÓLEO — Posto 10" },
+      { property: "og:description", content: "Orçamentos, trocas de óleo, clientes e relatórios de lubrificação do Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: TrocaOleoPage,
 });
 
@@ -119,7 +125,8 @@ function TrocaOleoPage() {
 
   useEffect(() => setCommissionDraft(state.oilCommission ?? commissionDraft), [state.oilCommission]);
   useEffect(() => {
-    if (technicians.length && !quote.technicianId) setQuote((v) => ({ ...v, technicianId: technicians[0].id }));
+    const firstTechnician = technicians[0];
+    if (firstTechnician && !quote.technicianId) setQuote((v) => ({ ...v, technicianId: firstTechnician.id }));
   }, [technicians]);
 
   const resetQuote = () => {
@@ -188,12 +195,12 @@ function TrocaOleoPage() {
     const values: Record<string, number> = Object.fromEntries(changeItems.map((item) => [item.key, item.unit]));
     const payload = {
       customerName: changeForm.customerName.trim(), birthDate: changeForm.birthDate, whatsapp: phone, date: changeForm.lastChangeDate,
-      lubricant: "Óleo", quantity: quantities.oil, technician: selected.fullName, technicianId: selected.id, totalValue: changeTotal,
+      lubricant: "Óleo", quantity: quantities["oil"] ?? 0, technician: selected.fullName, technicianId: selected.id, totalValue: changeTotal,
       mileage: Number(changeForm.currentKm.replace(/\D/g, "")), vehicle: changeForm.vehicle.trim(), plate: changeForm.plate.trim().toUpperCase(),
       currentKm: Number(changeForm.currentKm.replace(/\D/g, "")), lastChangeKm: Number(changeForm.lastChangeKm.replace(/\D/g, "")),
       kmInterval: Number(changeForm.kmInterval.replace(/\D/g, "")) || 10000, itemQuantities: quantities, itemValues: values,
       otherServices: changeForm.otherServices.trim(), observations: changeForm.observations.trim(),
-      oilFilter: quantities.oilFilter > 0, airFilter: quantities.airFilter > 0, fuelFilter: quantities.fuelFilter > 0, cabinFilter: quantities.cabinFilter > 0,
+      oilFilter: (quantities["oilFilter"] ?? 0) > 0, airFilter: (quantities["airFilter"] ?? 0) > 0, fuelFilter: (quantities["fuelFilter"] ?? 0) > 0, cabinFilter: (quantities["cabinFilter"] ?? 0) > 0,
     };
     if (changeId) actions.updateOilChange(changeId, payload);
     else actions.addOilChange(payload);
@@ -208,12 +215,12 @@ function TrocaOleoPage() {
     setChangeForm({
       customerName: item.customerName, birthDate: item.birthDate ?? "", whatsapp: item.whatsapp, vehicle: item.vehicle ?? "", plate: item.plate ?? "",
       currentKm: String(item.currentKm ?? item.mileage), lastChangeKm: String(item.lastChangeKm ?? 0), lastChangeDate: item.date, kmInterval: String(item.kmInterval ?? 10000),
-      date: item.date, technicianId: item.technicianId ?? technicians[0]?.id ?? "", oilQuantity: String(item.itemQuantities?.oil ?? item.quantity),
-      oilUnitValue: String(item.itemValues?.oil ?? 0), oilFilterQuantity: String(item.itemQuantities?.oilFilter ?? (item.oilFilter ? 1 : 0)),
-      oilFilterUnitValue: String(item.itemValues?.oilFilter ?? 0), airFilterQuantity: String(item.itemQuantities?.airFilter ?? (item.airFilter ? 1 : 0)),
-      airFilterUnitValue: String(item.itemValues?.airFilter ?? 0), fuelFilterQuantity: String(item.itemQuantities?.fuelFilter ?? (item.fuelFilter ? 1 : 0)),
-      fuelFilterUnitValue: String(item.itemValues?.fuelFilter ?? 0), cabinFilterQuantity: String(item.itemQuantities?.cabinFilter ?? (item.cabinFilter ? 1 : 0)),
-      cabinFilterUnitValue: String(item.itemValues?.cabinFilter ?? 0), otherServices: item.otherServices ?? "", observations: item.observations ?? "",
+      date: item.date, technicianId: item.technicianId ?? technicians[0]?.id ?? "", oilQuantity: String(item.itemQuantities?.["oil"] ?? item.quantity),
+      oilUnitValue: String(item.itemValues?.["oil"] ?? 0), oilFilterQuantity: String(item.itemQuantities?.["oilFilter"] ?? (item.oilFilter ? 1 : 0)),
+      oilFilterUnitValue: String(item.itemValues?.["oilFilter"] ?? 0), airFilterQuantity: String(item.itemQuantities?.["airFilter"] ?? (item.airFilter ? 1 : 0)),
+      airFilterUnitValue: String(item.itemValues?.["airFilter"] ?? 0), fuelFilterQuantity: String(item.itemQuantities?.["fuelFilter"] ?? (item.fuelFilter ? 1 : 0)),
+      fuelFilterUnitValue: String(item.itemValues?.["fuelFilter"] ?? 0), cabinFilterQuantity: String(item.itemQuantities?.["cabinFilter"] ?? (item.cabinFilter ? 1 : 0)),
+      cabinFilterUnitValue: String(item.itemValues?.["cabinFilter"] ?? 0), otherServices: item.otherServices ?? "", observations: item.observations ?? "",
     });
   };
 
@@ -241,7 +248,7 @@ function TrocaOleoPage() {
   });
 
   const birthdayCustomers = useMemo(() => {
-    const unique = new Map<string>();
+    const unique = new Map<string, (typeof unified)[number]>();
     unified.forEach((item) => {
       if (item.birthDate) unique.set(`${item.customerName.toLowerCase()}-${item.birthDate}`, item);
     });
@@ -279,7 +286,7 @@ function TrocaOleoPage() {
   const reportData = technicians.map((technician) => {
     const services = changes.filter((item) => item.date >= reportFrom && item.date <= reportTo && (item.technicianId === technician.id || item.technician === technician.fullName));
     const sales = services.reduce((sum, item) => sum + item.totalValue, 0);
-    const liters = services.reduce((sum, item) => sum + (item.itemQuantities?.oil ?? item.quantity), 0);
+    const liters = services.reduce((sum, item) => sum + (item.itemQuantities?.["oil"] ?? item.quantity), 0);
     const filterCount = (key: "oilFilter" | "airFilter" | "fuelFilter" | "cabinFilter") => services.reduce((sum, item) => sum + (item.itemQuantities?.[key] ?? (item[key] ? 1 : 0)), 0);
     let commission = 0;
     if (commissionDraft.mode === "fixed") {
@@ -378,18 +385,18 @@ function TrocaOleoPage() {
             <table className="w-full min-w-[700px] text-sm">
               <thead><tr className="text-left"><th className="p-2">Item da troca</th><th className="p-2">Quantidade</th><th className="p-2">Valor unitário</th><th className="p-2">Valor total</th></tr></thead>
               <tbody>
-                {[
+                {([
                   ["oil", "Óleo (litros)", "oilQuantity", "oilUnitValue"],
                   ["oilFilter", "Filtro de óleo", "oilFilterQuantity", "oilFilterUnitValue"],
                   ["airFilter", "Filtro de ar", "airFilterQuantity", "airFilterUnitValue"],
                   ["fuelFilter", "Filtro de combustível", "fuelFilterQuantity", "fuelFilterUnitValue"],
                   ["cabinFilter", "Filtro de ar condicionado", "cabinFilterQuantity", "cabinFilterUnitValue"],
-                ].map(([key, label, qtyKey, unitKey]) => (
+                ] as const).map(([key, label, qtyKey, unitKey]) => (
                   <tr key={key} className="border-t border-border">
                     <td className="p-2 font-medium">{label}</td>
-                    <td className="p-2"><Input type="number" value={(changeForm as never as Record<string, string>)[qtyKey]} onChange={(event) => setChangeForm((c) => ({ ...c, [qtyKey]: event.target.value }))} /></td>
-                    <td className="p-2"><Input type="number" value={(changeForm as never as Record<string, string>)[unitKey]} onChange={(event) => setChangeForm((c) => ({ ...c, [unitKey]: event.target.value }))} /></td>
-                    <td className="p-2">{currency((numberValue((changeForm as never as Record<string, string>)[qtyKey]) || 0) * (numberValue((changeForm as never as Record<string, string>)[unitKey]) || 0))}</td>
+                    <td className="p-2"><Input type="number" value={changeForm[qtyKey]} onChange={(event) => setChangeForm((c) => ({ ...c, [qtyKey]: event.target.value }))} /></td>
+                    <td className="p-2"><Input type="number" value={changeForm[unitKey]} onChange={(event) => setChangeForm((c) => ({ ...c, [unitKey]: event.target.value }))} /></td>
+                    <td className="p-2">{currency((numberValue(changeForm[qtyKey]) || 0) * (numberValue(changeForm[unitKey]) || 0))}</td>
                   </tr>
                 ))}
               </tbody>

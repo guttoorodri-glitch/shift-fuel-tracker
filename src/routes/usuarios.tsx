@@ -14,7 +14,13 @@ import {
 } from "@/lib/local-auth";
 
 export const Route = createFileRoute("/usuarios")({
-  head: () => ({ meta: [{ title: "Usuários — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Usuários — Posto 10" },
+      { name: "description", content: "Cadastro e gestão da equipe do aplicativo Posto 10." },
+      { property: "og:title", content: "Usuários — Posto 10" },
+      { property: "og:description", content: "Cadastro e gestão da equipe do aplicativo Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: UsersPage,
 });
 

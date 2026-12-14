@@ -33,11 +33,11 @@ export async function buildOilChangePdf(state: AppState, change: OilChange, pred
   const quantities = change.itemQuantities ?? {};
   const values = change.itemValues ?? {};
   const items = [
-    ["Óleo", quantities.oil ?? change.quantity, values.oil ?? change.totalValue],
-    ["Filtro de óleo", quantities.oilFilter ?? (change.oilFilter ? 1 : 0), values.oilFilter ?? 0],
-    ["Filtro de ar", quantities.airFilter ?? (change.airFilter ? 1 : 0), values.airFilter ?? 0],
-    ["Filtro de combustível", quantities.fuelFilter ?? (change.fuelFilter ? 1 : 0), values.fuelFilter ?? 0],
-    ["Filtro de ar condicionado", quantities.cabinFilter ?? (change.cabinFilter ? 1 : 0), values.cabinFilter ?? 0],
+    ["Óleo", quantities["oil"] ?? change.quantity, values["oil"] ?? change.totalValue],
+    ["Filtro de óleo", quantities["oilFilter"] ?? (change.oilFilter ? 1 : 0), values["oilFilter"] ?? 0],
+    ["Filtro de ar", quantities["airFilter"] ?? (change.airFilter ? 1 : 0), values["airFilter"] ?? 0],
+    ["Filtro de combustível", quantities["fuelFilter"] ?? (change.fuelFilter ? 1 : 0), values["fuelFilter"] ?? 0],
+    ["Filtro de ar condicionado", quantities["cabinFilter"] ?? (change.cabinFilter ? 1 : 0), values["cabinFilter"] ?? 0],
   ] as [string, number, number][];
   let total = 0;
   for (const [description, quantity, unitValue] of items) {

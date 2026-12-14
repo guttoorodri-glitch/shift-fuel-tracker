@@ -29,6 +29,14 @@ import {
 import { todayISO } from "@/lib/store";
 
 export const Route = createFileRoute("/metas")({
+  head: () => ({ meta: [
+    { title: "Metas — Posto 10" },
+    { name: "description", content: "Metas de vendas e acompanhamento dos resultados da equipe do Posto 10." },
+    { property: "og:title", content: "Metas — Posto 10" },
+    { property: "og:description", content: "Metas de vendas e acompanhamento dos resultados da equipe do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }),
   component: MetasPage,
 });
 

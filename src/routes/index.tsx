@@ -51,6 +51,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Medições de tanques e vendas por turno na palma da mão.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: IndexPage,

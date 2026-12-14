@@ -39,6 +39,8 @@ export const Route = createFileRoute("/configuracoes")({
         property: "og:description",
         content: "Cores, nomes e capacidades dos tanques e turnos do posto.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ConfigPage,

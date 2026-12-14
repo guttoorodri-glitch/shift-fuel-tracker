@@ -7,6 +7,14 @@ import { Input } from "@/components/ui/input";
 import { actions, useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/configuracoes-formas-pagamento")({
+  head: () => ({ meta: [
+    { title: "Formas de recebimento — Posto 10" },
+    { name: "description", content: "Cadastro das formas de recebimento utilizadas no fechamento de caixa do Posto 10." },
+    { property: "og:title", content: "Formas de recebimento — Posto 10" },
+    { property: "og:description", content: "Cadastro das formas de recebimento utilizadas no fechamento de caixa do Posto 10." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" }
+  ] }),
   component: FormasPagamentoPage,
 });
 

@@ -1,7 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/planos")({
-  head: () => ({ meta: [{ title: "Planos — Posto 10" }] }),
+  head: () => ({ meta: [{ title: "Planos — Posto 10" },
+      { name: "description", content: "Planos de assinatura do aplicativo de gestão Posto 10." },
+      { property: "og:title", content: "Planos — Posto 10" },
+      { property: "og:description", content: "Planos de assinatura do aplicativo de gestão Posto 10." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ] }),
   component: PlansPage,
 });
 
